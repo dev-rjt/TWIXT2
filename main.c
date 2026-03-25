@@ -1,8 +1,10 @@
 #include <stdio.h>
 
 #include "board.h"
-#include "player.h"
 #include "game.h"
+#include "links.h"
+#include "autolink.h"
+#include "win.h"
 
 void commands() {
     printf("1. INPUT COORDINATES\n");
@@ -13,8 +15,6 @@ int main() {
     board b;
     initialisegrid(&b);
 
-    player first = createnew("RED",p_red);
-    player second = createnew("BLACK",p_black);
 
     p_colour turn = p_red;
 
@@ -35,23 +35,49 @@ int main() {
             if(turn == p_red){
                 int i,j;
                 printf("<RED> - ENTER COORDINATES :");
+
                 scanf("%d %d",&i,&j);
+
                 int a = placepins(&b,i,j,p_red);
-                if(a==1)switchturn(&turn);
-                break;
+
+                if(a==1){
+                    autolink(&b,i,j);
+
+                        if(red_win(&b)==1){
+                            printf("RED WINS!\n");
+                            return 0;
+                            break;  
+                        }
+    
+                    switchturn(&turn);
+                    break;
             }
+            break;
+        }
 
             if(turn == p_black){
                 int i,j;
                 printf("<BLACK> - ENTER COORDINATES :");
+
                 scanf("%d %d",&i,&j);
+
                 int a = placepins(&b,i,j,p_black);
-                if(a==1) switchturn(&turn);
-                break;
+
+               if(a==1){
+                    autolink(&b,i,j);
+
+
+                        if(black_win(&b)==1){
+                            printf("BLACK WINS!\n");
+                            return 0;
+                            break;  
+                        }
+    
+                    switchturn(&turn);
+                    break;
             }
-
-            break;  
-
+            break;
+        }
             case 2:
             exit = 1;
             break;
@@ -62,6 +88,7 @@ int main() {
         }
 
         if(exit==1) {
+            printf("Thanks for Playing.\n\n");
             break;
         }
     }
